@@ -66,6 +66,8 @@ Next.js 15 (App Router), React, TypeScript, Tailwind CSS, zod, docx, Vitest, Ver
 Needs Node.js 22.12 or newer.
 
 ```bash
+git clone https://github.com/Kuzemskyi-Maksym/stypendia-copilot.git
+cd stypendia-copilot
 npm install
 cp .env.example .env.local   # optional: add GEMINI_API_KEY and GROQ_API_KEY
 npm run dev

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { write } from "@/lib/storage";
 import { useApp } from "./AppState";
 
-const REPO = process.env.NEXT_PUBLIC_REPO_URL;
+const REPO = "https://github.com/Kuzemskyi-Maksym/stypendia-copilot";
 
 export function Shell({ children }: { children: React.ReactNode }) {
   const { t, lang, setLang, ready, isDemo, leaveDemo, storageOk } = useApp();
@@ -78,14 +78,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </p>
         <p>
           Built by Maksym Kuzemskyi for Cosmo Hacks 2026
-          {REPO && (
-            <>
-              {" · "}
-              <a href={REPO} className="text-accent underline">
-                GitHub
-              </a>
-            </>
-          )}
+          {" · "}
+          <a href={REPO} className="text-accent underline">
+            GitHub
+          </a>
         </p>
       </footer>
     </div>
