@@ -89,6 +89,7 @@ try {
   await page.getByRole("button", { name: "Показати на прикладі" }).click();
   await page.getByRole("button", { name: "Повернутися до мого профілю" }).click();
   await nav(page, "Профіль");
+  await page.waitForURL("**/onboarding");
   await page.reload();
   assert.equal(await page.getByLabel("Прізвище, імʼя, по батькові").inputValue(), "Тестове Імʼя");
 
