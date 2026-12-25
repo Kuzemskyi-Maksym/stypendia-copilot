@@ -1,6 +1,6 @@
 /** The application form, section by section, in the order of docs/source/Zrazok_podannia.doc. */
 import { AlignmentType, Document, LevelFormat, Packer, Paragraph, TextRun } from "docx";
-import { calculate, findRule } from "@/lib/rules/engine";
+import { calculate, findRule, formatDate } from "@/lib/rules/engine";
 import type { Mode, RulePack, SectionId } from "@/lib/rules/schema";
 import type { Achievement, StudentProfile } from "@/lib/types";
 
@@ -22,13 +22,11 @@ export function applicationItems(profile: StudentProfile, pack: RulePack, mode: 
   return profile.achievements.filter((a) => ok.has(a.id)).sort((x, y) => (x.date ?? "").localeCompare(y.date ?? ""));
 }
 
-const uaDate = (iso: string) => iso.split("-").reverse().join(".");
-
 export function describeItem(pack: RulePack, a: Achievement): string {
   const rule = findRule(pack, a.ruleId);
   const parts = [a.title.trim() || rule?.label.uk || ""];
   if (a.organizer) parts.push(a.organizer);
-  if (a.date) parts.push(uaDate(a.date));
+  if (a.date) parts.push(formatDate(a.date));
   if (a.result && pack.resultLabels[a.result]) parts.push(pack.resultLabels[a.result].uk);
   if (rule?.isPublication && a.publicationStatus === "accepted") parts.push("прийнято до друку");
   if (rule?.id === "ip_copyright") parts.push("авторське право");

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { checkProposal, resultOptions, ruleCatalog } from "@/lib/rules/catalog";
-import { calculate, simulateGain, type EngineInput } from "@/lib/rules/engine";
+import { calculate, lookupPoints, simulateGain, type EngineInput } from "@/lib/rules/engine";
 import type { Mode, RulePack } from "@/lib/rules/schema";
 import { LlmError, parseJson, type LlmCall } from "./client";
 
@@ -91,7 +91,10 @@ export async function advise(req: AdviseInput, call: LlmCall): Promise<AdviceSte
   throw new LlmError("invalid_output");
 }
 
-/** Works without any LLM: the smallest step in every category that would still add points. */
+/**
+ * Works without any LLM: the smallest step in every category that would still add points.
+ * Ordered by table value, because near the ceiling a journal article and a club may add the same amount.
+ */
 export function gaps(pack: RulePack, input: EngineInput, mode: Mode): AdviceStep[] {
   return pack.categories
     .flatMap((category) => {
@@ -103,11 +106,13 @@ export function gaps(pack: RulePack, input: EngineInput, mode: Mode): AdviceStep
             ruleId: r.id,
             result,
             gain: simulateGain(input, pack, mode, r.id, result),
+            table: lookupPoints(pack, r, { result }).points,
           }));
         })
         .filter((s) => s.gain > 0)
-        .sort((a, b) => a.gain - b.gain);
+        .sort((a, b) => a.table - b.table);
       return options.slice(0, 1);
     })
-    .sort((a, b) => b.gain - a.gain);
+    .sort((a, b) => a.table - b.table)
+    .map(({ ruleId, result, gain }) => ({ ruleId, result, gain }));
 }

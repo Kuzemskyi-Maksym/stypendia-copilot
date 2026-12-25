@@ -128,6 +128,7 @@ describe("advisor", () => {
     const found = gaps(pack, input, "regular");
     expect(found).toHaveLength(pack.categories.length);
     expect(found.every((g) => g.gain > 0)).toBe(true);
+    expect(found.at(-1)?.ruleId).toBe("article_national");
     expect(calculate(input, pack, "regular").total).toBe(0);
   });
 });

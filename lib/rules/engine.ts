@@ -82,6 +82,8 @@ export function resolvePeriod(type: PeriodType, p: Omit<EngineInput, "achievemen
   return { type, start: `${startYear}-09-01`, end: `${startYear + 1}-08-31` };
 }
 
+export const formatDate = (iso: string) => iso.split("-").reverse().join(".");
+
 interface Lookup {
   points: number;
   code: ReasonCode;
@@ -155,7 +157,8 @@ function evaluate(a: Achievement, rule: Rule | undefined, pack: RulePack, mode: 
   }
   if (!a.date) return no("no_date", "Немає дати: неможливо перевірити період.", "No date, so the period cannot be checked.");
   if (a.date < period.start || a.date > period.end) {
-    return no("outside_period", `Поза періодом зарахування ${period.start} – ${period.end}.`, `Outside the counting period ${period.start} – ${period.end}.`);
+    const span = `${formatDate(period.start)} – ${formatDate(period.end)}`;
+    return no("outside_period", `Поза періодом зарахування ${span}.`, `Outside the counting period ${span}.`);
   }
   if (!a.hasDocument && !assumeDone) {
     return no("no_document", `Немає підтвердного документа. Потрібно: ${rule.document.uk}.`, `No supporting document. Needed: ${rule.document.en}.`);
