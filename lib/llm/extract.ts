@@ -64,6 +64,7 @@ Return only one JSON object:
 
 Rules:
 - Do not state or estimate points. Points are calculated elsewhere.
+- title: the name of the event or publication in the nominative case, as it would stand in a list ("Міський хакатон «Код міста»", not "міському хакатоні").
 - evidence: 1 to 5 short fragments copied verbatim from the document, in its own language.
 - If the document does not show a value (date, place, level, indexing), use null and name it in missing_info. Do not guess.
 - If no row fits, suggested_rule_id is null.

@@ -56,6 +56,8 @@ Paste the content of [ai-disclosure.md](ai-disclosure.md), after ticking what yo
 
 ## Video script (2:45)
 
+Recorded: [video/stypendia-copilot-demo.mp4](video/stypendia-copilot-demo.mp4), silent, with burned-in English subtitles. The same subtitles as a file: [.srt](video/stypendia-copilot-demo.srt). The text below can be read over it as a voice track. To record again: `node scripts/record-video.mjs`.
+
 | Time | On screen | Voice |
 |---|---|---|
 | 0:00–0:05 | Face or title card | "Hi, I'm Maksym, and I'm competing in the College/University division." |

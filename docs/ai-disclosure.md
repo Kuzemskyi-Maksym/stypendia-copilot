@@ -4,7 +4,7 @@
 
 | Tool | Used for |
 |---|---|
-| Claude Code (Claude Opus 5.6, Anthropic) | Writing the code, tests, interface, documentation, demo data and test certificates from my written specification. Transcribing the points table from the page images of the order. Running tests and a browser walkthrough. Deploying to Vercel. |
+| Claude Code (Claude Opus 5.6, Anthropic) | Writing the code, tests, interface, documentation, demo data and test certificates from my written specification. Transcribing the points table from the page images of the order. Running tests and a browser walkthrough. Deploying to Vercel. Recording and subtitling the demo video with a Playwright script. |
 
 I wrote the specification: the problem, the features, the rule that only code calculates points, the technology stack and the acceptance criteria. Claude Code did most of the implementation.
 

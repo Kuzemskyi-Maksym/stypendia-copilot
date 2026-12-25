@@ -95,7 +95,9 @@ export async function advise(req: AdviseInput, call: LlmCall): Promise<AdviceSte
       if (steps.length >= 3) break;
       if (!seen.has(g.ruleId)) steps.push(g);
     }
-    return steps.slice(0, 5);
+    const order = { high: 0, medium: 1, low: 2 };
+    const rank = (s: AdviceStep) => (s.feasibility ? order[s.feasibility] : 3);
+    return steps.slice(0, 5).sort((a, b) => rank(a) - rank(b));
   }
   throw new LlmError("invalid_output");
 }
