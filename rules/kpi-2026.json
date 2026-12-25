@@ -1,0 +1,781 @@
+{
+  "id": "kpi-2026",
+  "version": "2026.1",
+  "university": {
+    "uk": "КПІ ім. Ігоря Сікорського",
+    "en": "Igor Sikorsky Kyiv Polytechnic Institute"
+  },
+  "order": {
+    "uk": "Наказ № НОД/109/26 від 16.02.2026, Додаток 1",
+    "en": "Order No. НОД/109/26 of 16.02.2026, Appendix 1"
+  },
+  "resultLabels": {
+    "first": {
+      "uk": "I місце",
+      "en": "1st place"
+    },
+    "second": {
+      "uk": "II місце",
+      "en": "2nd place"
+    },
+    "third": {
+      "uk": "III місце",
+      "en": "3rd place"
+    },
+    "finalist": {
+      "uk": "Фіналіст",
+      "en": "Finalist"
+    },
+    "participant": {
+      "uk": "Участь",
+      "en": "Participation"
+    },
+    "granted": {
+      "uk": "Отримано охоронний документ",
+      "en": "Protection document granted"
+    },
+    "application": {
+      "uk": "Подано заявку",
+      "en": "Application filed"
+    }
+  },
+  "profiles": {
+    "regular": {
+      "label": {
+        "uk": "Академічна стипендія",
+        "en": "Academic scholarship"
+      },
+      "totalCap": 100,
+      "period": "semester",
+      "acceptedPublicationsCount": true,
+      "rating": {
+        "type": "weighted",
+        "academic": 0.95,
+        "extra": 0.05
+      },
+      "note": {
+        "uk": "Формула R = 0,95 × середній бал + 0,05 × додаткові бали та стеля 100: п. 3.6 Правил (наказ № НОД/532/24).",
+        "en": "R = 0.95 × average grade + 0.05 × extra points, extra points capped at 100: clause 3.6 of the Rules (order No. НОД/532/24)."
+      }
+    },
+    "presidential": {
+      "label": {
+        "uk": "Іменна стипендія",
+        "en": "Named state scholarship"
+      },
+      "totalCap": null,
+      "period": "entire_study",
+      "acceptedPublicationsCount": false,
+      "rating": {
+        "type": "sum"
+      },
+      "note": {
+        "uk": "Бали за тією ж таблицею, без стелі, за весь період навчання, лише опубліковані роботи. Офіційної формули рейтингу для іменних стипендій у наказі немає: сума показана тільки для порівняння.",
+        "en": "Same table, no ceiling, entire period of study, published work only. The order gives no official formula for named scholarships: the sum is only for comparison."
+      }
+    }
+  },
+  "categories": [
+    {
+      "id": "contests",
+      "label": {
+        "uk": "Інтелектуальні змагання",
+        "en": "Intellectual competitions"
+      }
+    },
+    {
+      "id": "clubs",
+      "label": {
+        "uk": "Гуртки, клуби, творчі колективи",
+        "en": "Clubs and creative groups"
+      },
+      "countCap": {
+        "one": 15,
+        "many": 20
+      }
+    },
+    {
+      "id": "ip",
+      "label": {
+        "uk": "Інтелектуальна власність",
+        "en": "Intellectual property"
+      }
+    },
+    {
+      "id": "articles",
+      "label": {
+        "uk": "Статті",
+        "en": "Journal articles"
+      }
+    },
+    {
+      "id": "conferences",
+      "label": {
+        "uk": "Матеріали конференцій",
+        "en": "Conference papers"
+      }
+    },
+    {
+      "id": "exhibitions",
+      "label": {
+        "uk": "Виставки, форуми, фестивалі",
+        "en": "Exhibitions, forums, festivals"
+      }
+    },
+    {
+      "id": "sports_arts",
+      "label": {
+        "uk": "Спорт і творчі конкурси",
+        "en": "Sports and arts competitions"
+      }
+    },
+    {
+      "id": "public_life",
+      "label": {
+        "uk": "Громадське життя Університету",
+        "en": "University community life"
+      },
+      "countCap": {
+        "one": 20,
+        "many": 30
+      }
+    },
+    {
+      "id": "volunteering",
+      "label": {
+        "uk": "Волонтерство за межами Університету",
+        "en": "Volunteering outside the University"
+      },
+      "countCap": {
+        "one": 10,
+        "many": 20
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "contest_international",
+      "categoryId": "contests",
+      "label": {
+        "uk": "Міжнародне інтелектуальне змагання",
+        "en": "International intellectual competition"
+      },
+      "attributes": {
+        "level": "international"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 100,
+          "second": 90,
+          "third": 80,
+          "finalist": 70,
+          "participant": 60
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від інвестора або оргкомітету",
+        "en": "Certificate, award or diploma confirming the place, or a letter from the investor or organisers"
+      },
+      "section": "contests",
+      "source": {
+        "page": 3,
+        "rowLabel": "Інтелектуальні змагання: міжнародних"
+      },
+      "canBeOlympiad": true
+    },
+    {
+      "id": "contest_national",
+      "categoryId": "contests",
+      "label": {
+        "uk": "Всеукраїнське інтелектуальне змагання",
+        "en": "All-Ukrainian intellectual competition"
+      },
+      "attributes": {
+        "level": "national"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 70,
+          "second": 60,
+          "third": 50,
+          "finalist": 50,
+          "participant": 40
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від інвестора або оргкомітету",
+        "en": "Certificate, award or diploma confirming the place, or a letter from the investor or organisers"
+      },
+      "section": "contests",
+      "source": {
+        "page": 3,
+        "rowLabel": "Інтелектуальні змагання: всеукраїнських"
+      },
+      "canBeOlympiad": true
+    },
+    {
+      "id": "contest_city",
+      "categoryId": "contests",
+      "label": {
+        "uk": "Міське інтелектуальне змагання",
+        "en": "City-level intellectual competition"
+      },
+      "attributes": {
+        "level": "city"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 60,
+          "second": 50,
+          "third": 40,
+          "finalist": 30,
+          "participant": 20
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від інвестора або оргкомітету",
+        "en": "Certificate, award or diploma confirming the place, or a letter from the investor or organisers"
+      },
+      "section": "contests",
+      "source": {
+        "page": 3,
+        "rowLabel": "Інтелектуальні змагання: міських"
+      },
+      "canBeOlympiad": true
+    },
+    {
+      "id": "contest_university",
+      "categoryId": "contests",
+      "label": {
+        "uk": "Загальноуніверситетське інтелектуальне змагання",
+        "en": "University-wide intellectual competition"
+      },
+      "attributes": {
+        "level": "university"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 50,
+          "second": 40,
+          "third": 30,
+          "finalist": 20,
+          "participant": null
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від інвестора або оргкомітету",
+        "en": "Certificate, award or diploma confirming the place, or a letter from the investor or organisers"
+      },
+      "section": "contests",
+      "source": {
+        "page": 3,
+        "rowLabel": "Інтелектуальні змагання: загальноуніверситетських"
+      },
+      "canBeOlympiad": true
+    },
+    {
+      "id": "club",
+      "categoryId": "clubs",
+      "label": {
+        "uk": "Участь у гуртку, клубі або творчому колективі Університету",
+        "en": "Membership in a university club or creative group"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "upTo",
+        "max": 15
+      },
+      "document": {
+        "uk": "Письмове подання керівника профільного підрозділу",
+        "en": "Written submission from the head of the relevant unit"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 3,
+        "rowLabel": "Участь у студентських гуртках, клубах та творчих колективах"
+      },
+      "uncertain": "Наказ дає «до 15 за один гурток» і «до 20 за два гуртки і більше». Прочитано так: кожен гурток до 15, а разом не більше 20."
+    },
+    {
+      "id": "ip_invention",
+      "categoryId": "ip",
+      "label": {
+        "uk": "Винахід (за умови афіліації до Університету)",
+        "en": "Invention patent (affiliated with the University)"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "granted": 100,
+          "application": 50
+        }
+      },
+      "document": {
+        "uk": "Посилання на охоронний документ",
+        "en": "Link to the protection document"
+      },
+      "section": {
+        "granted": "patents",
+        "application": "patent_applications"
+      },
+      "source": {
+        "page": 3,
+        "rowLabel": "Реєстрація обʼєктів права інтелектуальної власності: винахід"
+      },
+      "perPerson": true,
+      "requiresAffiliation": true
+    },
+    {
+      "id": "ip_utility_model",
+      "categoryId": "ip",
+      "label": {
+        "uk": "Корисна модель (за умови афіліації до Університету)",
+        "en": "Utility model (affiliated with the University)"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "granted": 60,
+          "application": 30
+        }
+      },
+      "document": {
+        "uk": "Посилання на охоронний документ",
+        "en": "Link to the protection document"
+      },
+      "section": {
+        "granted": "patents",
+        "application": "patent_applications"
+      },
+      "source": {
+        "page": 3,
+        "rowLabel": "Реєстрація обʼєктів права інтелектуальної власності: корисна модель"
+      },
+      "perPerson": true,
+      "requiresAffiliation": true
+    },
+    {
+      "id": "ip_copyright",
+      "categoryId": "ip",
+      "label": {
+        "uk": "Авторське право",
+        "en": "Copyright registration"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "fixed",
+        "points": 10
+      },
+      "document": {
+        "uk": "Посилання на охоронний документ",
+        "en": "Link to the protection document"
+      },
+      "section": "patents",
+      "source": {
+        "page": 3,
+        "rowLabel": "Реєстрація обʼєктів права інтелектуальної власності: авторське право"
+      },
+      "perPerson": true,
+      "uncertain": "Клітинка «10 на особу» обʼєднана на обидві колонки (охоронний документ і заявка), тож заявка й свідоцтво дають однаково. У зразку подання немає розділу для авторського права: ставимо його до розділу IV.4."
+    },
+    {
+      "id": "article_scopus_wos",
+      "categoryId": "articles",
+      "label": {
+        "uk": "Стаття у виданні з ISSN, що входить до Scopus або Web of Science Core Collection",
+        "en": "Article in an ISSN journal indexed in Scopus or Web of Science Core Collection"
+      },
+      "attributes": {
+        "indexing": "scopus_wos"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 100
+      },
+      "document": {
+        "uk": "Бібліографічний опис згідно з ДСТУ 8302:2015",
+        "en": "Bibliographic reference formatted to DSTU 8302:2015"
+      },
+      "section": "articles_scopus",
+      "source": {
+        "page": 4,
+        "rowLabel": "Публікація статті: Scopus або Web of Science Core Collection"
+      },
+      "isPublication": true
+    },
+    {
+      "id": "article_national",
+      "categoryId": "articles",
+      "label": {
+        "uk": "Стаття у виданні з переліку наукових фахових видань України",
+        "en": "Article in a journal on Ukraine's list of recognised scholarly journals"
+      },
+      "attributes": {
+        "indexing": "national_list"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 75
+      },
+      "document": {
+        "uk": "Бібліографічний опис згідно з ДСТУ 8302:2015",
+        "en": "Bibliographic reference formatted to DSTU 8302:2015"
+      },
+      "section": "articles_national",
+      "source": {
+        "page": 4,
+        "rowLabel": "Публікація статті: перелік наукових фахових видань України"
+      },
+      "isPublication": true,
+      "uncertain": "Наказ не розрізняє категорії А і Б фахових видань: обидві дають 75."
+    },
+    {
+      "id": "conf_scopus_wos",
+      "categoryId": "conferences",
+      "label": {
+        "uk": "Матеріали міжнародної конференції у Scopus або Web of Science",
+        "en": "International conference paper indexed in Scopus or Web of Science"
+      },
+      "attributes": {
+        "indexing": "scopus_wos"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 80
+      },
+      "document": {
+        "uk": "Бібліографічний опис згідно з ДСТУ 8302:2015",
+        "en": "Bibliographic reference formatted to DSTU 8302:2015"
+      },
+      "section": "conf_scopus",
+      "source": {
+        "page": 4,
+        "rowLabel": "Публікація в збірниках матеріалів конференцій: Scopus, Web of Science"
+      },
+      "isPublication": true
+    },
+    {
+      "id": "conf_specialty",
+      "categoryId": "conferences",
+      "label": {
+        "uk": "Матеріали конференції за спеціальністю здобувача",
+        "en": "Conference paper in the student's own field"
+      },
+      "attributes": {
+        "indexing": "none",
+        "by_specialty": true
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 40
+      },
+      "document": {
+        "uk": "Бібліографічний опис згідно з ДСТУ 8302:2015",
+        "en": "Bibliographic reference formatted to DSTU 8302:2015"
+      },
+      "section": "conf_ojs",
+      "source": {
+        "page": 4,
+        "rowLabel": "Публікація в збірниках матеріалів конференцій: за спеціальністю здобувача"
+      },
+      "isPublication": true,
+      "uncertain": "Наказ не згадує OJS, а розділ IV.6 зразка подання говорить саме про матеріали на платформі OJS. Перевірте, що збірник є в OJS."
+    },
+    {
+      "id": "conf_other",
+      "categoryId": "conferences",
+      "label": {
+        "uk": "Матеріали конференції НЕ за спеціальністю здобувача",
+        "en": "Conference paper outside the student's field"
+      },
+      "attributes": {
+        "indexing": "none",
+        "by_specialty": false
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 20
+      },
+      "document": {
+        "uk": "Бібліографічний опис згідно з ДСТУ 8302:2015",
+        "en": "Bibliographic reference formatted to DSTU 8302:2015"
+      },
+      "section": "conf_ojs",
+      "source": {
+        "page": 4,
+        "rowLabel": "Публікація в збірниках матеріалів конференцій: НЕ за спеціальністю здобувача"
+      },
+      "isPublication": true
+    },
+    {
+      "id": "expo_abroad",
+      "categoryId": "exhibitions",
+      "label": {
+        "uk": "Закордонна виставка, форум або фестиваль (з натурним зразком)",
+        "en": "Exhibition, forum or festival abroad (with a physical exhibit)"
+      },
+      "attributes": {
+        "level": "abroad"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 50
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо",
+        "en": "Certificate, award or diploma"
+      },
+      "section": "contests",
+      "source": {
+        "page": 4,
+        "rowLabel": "Участь з натурним зразком у виставках і форумах, фестивалях: закордонних"
+      },
+      "uncertain": "У зразку подання немає окремого розділу для виставок: усі три рядки ставимо до розділу II (наукові конкурси або проєкти)."
+    },
+    {
+      "id": "expo_national",
+      "categoryId": "exhibitions",
+      "label": {
+        "uk": "Всеукраїнська виставка, форум або фестиваль (з натурним зразком)",
+        "en": "All-Ukrainian exhibition, forum or festival (with a physical exhibit)"
+      },
+      "attributes": {
+        "level": "national"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 30
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо",
+        "en": "Certificate, award or diploma"
+      },
+      "section": "contests",
+      "source": {
+        "page": 4,
+        "rowLabel": "Участь з натурним зразком у виставках і форумах, фестивалях: всеукраїнських"
+      }
+    },
+    {
+      "id": "expo_university",
+      "categoryId": "exhibitions",
+      "label": {
+        "uk": "Університетська виставка, форум або фестиваль (з натурним зразком)",
+        "en": "University exhibition, forum or festival (with a physical exhibit)"
+      },
+      "attributes": {
+        "level": "university"
+      },
+      "scoring": {
+        "type": "fixed",
+        "points": 20
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо",
+        "en": "Certificate, award or diploma"
+      },
+      "section": "contests",
+      "source": {
+        "page": 4,
+        "rowLabel": "Участь з натурним зразком у виставках і форумах, фестивалях: університетських"
+      }
+    },
+    {
+      "id": "sport_championship",
+      "categoryId": "sports_arts",
+      "label": {
+        "uk": "Чемпіонат Європи чи світу, Універсіада, Олімпійські ігри",
+        "en": "European or World Championship, Universiade, Olympic Games"
+      },
+      "attributes": {
+        "level": "championship"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 100,
+          "second": 80,
+          "third": 70,
+          "participant": 60
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від оргкомітету, регламент змагань, заявка учасника",
+        "en": "Certificate, award or diploma confirming the place, organisers' letter, competition regulations, entry form"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 4,
+        "rowLabel": "Спортивні змагання та творчі конкурси: Чемпіонатів Європи, Світу, Універсіади, Олімпійських ігор"
+      }
+    },
+    {
+      "id": "sport_international",
+      "categoryId": "sports_arts",
+      "label": {
+        "uk": "Міжнародні спортивні змагання або творчий конкурс (за межами України)",
+        "en": "International sports or arts competition (outside Ukraine)"
+      },
+      "attributes": {
+        "level": "international"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 50,
+          "second": 40,
+          "third": 35,
+          "participant": 30
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від оргкомітету, регламент змагань, заявка учасника",
+        "en": "Certificate, award or diploma confirming the place, organisers' letter, competition regulations, entry form"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 4,
+        "rowLabel": "Спортивні змагання та творчі конкурси: міжнародні (за межами України)"
+      }
+    },
+    {
+      "id": "sport_national",
+      "categoryId": "sports_arts",
+      "label": {
+        "uk": "Всеукраїнські або міжнародні в Україні спортивні змагання чи творчий конкурс",
+        "en": "All-Ukrainian, or international held in Ukraine, sports or arts competition"
+      },
+      "attributes": {
+        "level": "national"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 40,
+          "second": 30,
+          "third": 25,
+          "participant": 20
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від оргкомітету, регламент змагань, заявка учасника",
+        "en": "Certificate, award or diploma confirming the place, organisers' letter, competition regulations, entry form"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 5,
+        "rowLabel": "Спортивні змагання та творчі конкурси: всеукраїнських / міжнародних в Україні"
+      }
+    },
+    {
+      "id": "sport_city",
+      "categoryId": "sports_arts",
+      "label": {
+        "uk": "Міські або регіональні спортивні змагання чи творчий конкурс",
+        "en": "City or regional sports or arts competition"
+      },
+      "attributes": {
+        "level": "city"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 30,
+          "second": 25,
+          "third": 20,
+          "participant": 10
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від оргкомітету, регламент змагань, заявка учасника",
+        "en": "Certificate, award or diploma confirming the place, organisers' letter, competition regulations, entry form"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 5,
+        "rowLabel": "Спортивні змагання та творчі конкурси: міських / регіональних"
+      }
+    },
+    {
+      "id": "sport_university",
+      "categoryId": "sports_arts",
+      "label": {
+        "uk": "Загальноуніверситетські спортивні змагання або творчий конкурс",
+        "en": "University-wide sports or arts competition"
+      },
+      "attributes": {
+        "level": "university"
+      },
+      "scoring": {
+        "type": "byResult",
+        "points": {
+          "first": 20,
+          "second": 15,
+          "third": 10,
+          "participant": null
+        }
+      },
+      "document": {
+        "uk": "Сертифікат, грамота, диплом тощо (документи, які підтверджують призове місце), лист від оргкомітету, регламент змагань, заявка учасника",
+        "en": "Certificate, award or diploma confirming the place, organisers' letter, competition regulations, entry form"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 5,
+        "rowLabel": "Спортивні змагання та творчі конкурси: загальноуніверситетських"
+      }
+    },
+    {
+      "id": "public_life",
+      "categoryId": "public_life",
+      "label": {
+        "uk": "Участь у громадському житті Університету",
+        "en": "Contribution to university community life"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "upTo",
+        "max": 20
+      },
+      "document": {
+        "uk": "Письмове подання керівника підрозділу Університету / органу студентського самоврядування / органу профспілкової організації із зазначенням кількості балів",
+        "en": "Written submission from a university unit, student government or trade union body, stating the number of points"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 5,
+        "rowLabel": "Участь у громадському житті Університету"
+      },
+      "uncertain": "«До 20 одне подання, до 30 два і більше подань» прочитано так: кожне подання до 20, а разом не більше 30."
+    },
+    {
+      "id": "volunteering_external",
+      "categoryId": "volunteering",
+      "label": {
+        "uk": "Волонтерська діяльність за межами Університету",
+        "en": "Volunteering outside the University"
+      },
+      "attributes": {},
+      "scoring": {
+        "type": "fixed",
+        "points": 10
+      },
+      "document": {
+        "uk": "Лист від організації із зазначенням виду діяльності",
+        "en": "Letter from the organisation describing the activity"
+      },
+      "section": "public_life",
+      "source": {
+        "page": 5,
+        "rowLabel": "Волонтерська діяльність (за межами Університету)"
+      },
+      "uncertain": "«10 одне подання, 20 два і більше подань»: кожен лист дає 10, разом не більше 20."
+    }
+  ]
+}
