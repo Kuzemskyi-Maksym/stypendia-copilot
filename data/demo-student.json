@@ -1,0 +1,28 @@
+{
+  "name": "Олена Прикладенко",
+  "faculty": "ФІОТ",
+  "year": "3",
+  "group": "ІП-00",
+  "phone": "+380 00 000 00 00",
+  "email": "olena.demo@example.com",
+  "scholarship": "academic",
+  "averageGrade": 91.4,
+  "semesterStart": "2026-09-01",
+  "semesterEnd": "2027-01-31",
+  "studyStart": "2024-09-01",
+  "deadline": "2027-01-04",
+  "achievements": [
+    { "id": "d1", "title": "Гурток робототехніки", "organizer": "Кафедра обчислювальної техніки", "date": "2026-12-01", "ruleId": "club", "declaredPoints": 12, "hasDocument": true, "source": "manual" },
+    { "id": "d2", "title": "Клуб дебатів", "organizer": "Студентський простір", "date": "2026-11-20", "ruleId": "club", "declaredPoints": 10, "hasDocument": true, "source": "manual" },
+    { "id": "d3", "title": "Розподілене планування задач у сенсорних мережах", "organizer": "Конференція «Приклад-2026»", "date": "2026-10-23", "ruleId": "conf_specialty", "publicationStatus": "published", "hasDocument": true, "source": "manual" },
+    { "id": "d4", "title": "Збір і ремонт ноутбуків для шкіл", "organizer": "ГО «Приклад»", "date": "2026-10-10", "ruleId": "volunteering_external", "hasDocument": true, "source": "manual" },
+    { "id": "d5", "title": "Example Global Hackathon", "organizer": "Example Labs", "date": "2026-11-08", "ruleId": "contest_international", "result": "participant", "hasDocument": false, "source": "manual" },
+    { "id": "d6", "title": "Хакатон першокурсників", "organizer": "Студрада", "date": "2026-10-03", "ruleId": "contest_university", "result": "participant", "hasDocument": true, "source": "manual" },
+    { "id": "d7", "title": "Метод стиснення телеметрії для малих супутників", "organizer": "Журнал «Приклад»", "date": "2027-01-20", "ruleId": "article_national", "publicationStatus": "accepted", "hasDocument": false, "planned": true, "source": "manual" },
+    { "id": "d8", "title": "Energy-aware routing for sensor swarms", "organizer": "Example Journal of Networks", "date": "2025-11-14", "ruleId": "article_scopus_wos", "publicationStatus": "published", "hasDocument": true, "source": "manual" },
+    { "id": "d9", "title": "Всеукраїнська олімпіада з програмування", "organizer": "Оргкомітет олімпіади", "date": "2026-04-17", "ruleId": "contest_national", "result": "second", "isOlympiad": true, "hasDocument": true, "source": "manual" },
+    { "id": "d10", "title": "Пристрій для балансування акумуляторів", "date": "2025-12-05", "ruleId": "ip_utility_model", "result": "application", "affiliated": true, "hasDocument": true, "source": "manual" },
+    { "id": "d11", "title": "Організація Дня відкритих дверей", "organizer": "Студрада ФІОТ", "date": "2026-03-21", "ruleId": "public_life", "declaredPoints": 15, "hasDocument": true, "source": "manual" },
+    { "id": "d12", "title": "Кубок міста з настільного тенісу", "organizer": "Міська федерація", "date": "2025-10-18", "ruleId": "sport_city", "result": "third", "hasDocument": true, "source": "manual" }
+  ]
+}
