@@ -22,7 +22,7 @@ I wrote the specification: the problem, the features, the rule that only code ca
 
 | Model | Used for | Not used for |
 |---|---|---|
-| Google Gemini (`gemini-3.8-flash`, configurable) | Reading certificates, diplomas and PDFs; suggesting a table row with quotes and confidence; suggesting next steps | Calculating points, deciding what counts, filling in the form without confirmation |
+| Google Gemini (`gemini-3.8-flash`, then `gemini-3.6-flash` and `gemini-3.5-flash-lite` if it is overloaded; configurable) | Reading certificates, diplomas and PDFs; suggesting a table row with quotes and confidence; suggesting next steps | Calculating points, deciding what counts, filling in the form without confirmation |
 | Groq (`openai/gpt-oss-120b`, configurable) | Fallback for text-only requests | Images and PDFs |
 
 Without API keys the app still works: manual entry, scoring, the gap list and the Word form use no AI.

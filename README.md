@@ -7,6 +7,8 @@ Know your scholarship points before the committee does. Built for students of Ig
 
 ![Result page for the demo student: 70 of 100 points, a breakdown by category and reasons for what is not counted](docs/screenshots/results.png)
 
+![AI suggestion for a certificate: the table row, date, confidence and quotes from the document](docs/screenshots/ai-suggestion.png)
+
 ## The problem
 
 Ukrainian universities add points to a student's scholarship rating for papers, contests, volunteering and more. At KPI the rules are a PDF order with a dense table, category ceilings and a list of required documents. The application is a Word file filled in by hand. Students miscount, lose points or do not apply.

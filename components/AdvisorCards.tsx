@@ -53,7 +53,7 @@ export function AdvisorCards() {
         </p>
       )}
       <p className="mt-2 text-sm text-muted">
-        {steps ? t("Кроки запропонував ШІ, приріст порахував рушій.", "The AI suggested the steps, the engine calculated the gain.") : t("Найменший крок у кожній категорії, де ще є місце для балів.", "The smallest step in each category that still has room for points.")}
+        {steps ? t("Кроки від ШІ, за потреби доповнені з таблиці. Приріст порахував рушій.", "Steps from the AI, filled up from the table if needed. The engine calculated the gain.") : t("Найменший крок у кожній категорії, де ще є місце для балів.", "The smallest step in each category that still has room for points.")}
       </p>
       {shown.length === 0 && <p className="mt-3">{t("Додаткові бали вже на максимумі.", "Extra points are already at the maximum.")}</p>}
       <ul className="mt-2 divide-y divide-line" aria-busy={busy}>

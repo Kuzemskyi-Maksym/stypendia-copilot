@@ -36,6 +36,12 @@ try {
   await page.getByText("295", { exact: true }).first().waitFor();
   await page.getByRole("button", { name: "Академічна стипендія" }).click();
 
+  if (withAi) {
+    await page.getByRole("button", { name: /Порадь з огляду/ }).click();
+    await page.getByText("Кроки від ШІ").waitFor({ timeout: 60_000 });
+    await page.getByRole("region", { name: "Що ще можна зробити" }).screenshot({ path: "docs/screenshots/advisor.png" });
+  }
+
   // Manual entry changes the score: city contest, participant, +20.
   await nav(page, "Досягнення");
   await page.getByRole("button", { name: "Додати вручну" }).click();
@@ -56,7 +62,7 @@ try {
   await page.locator('input[type="file"]').setInputFiles("tests/fixtures/city-hackathon-participant.png");
   if (withAi) {
     await page.getByRole("heading", { name: "Пропозиція ШІ" }).waitFor({ timeout: 60_000 });
-    await shot(page, "ai-suggestion", false);
+    await page.getByRole("region", { name: "Пропозиція ШІ" }).screenshot({ path: "docs/screenshots/ai-suggestion.png" });
   } else {
     await page.getByText("ШІ на цьому сервері не налаштовано").waitFor();
   }

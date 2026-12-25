@@ -29,7 +29,9 @@ export function llmFailure(e: unknown): Response {
   if (e instanceof LlmError) {
     // Status only. Document content is never logged.
     if (e.code !== "no_key") console.warn(`llm ${e.code}: ${e.message}`);
-    return fail(e.code, e.code === "no_key" ? 503 : 502);
+    const status = e.code === "no_key" ? 503 : 502;
+    // For "upstream" the message is only an HTTP status or an error name, so it is safe to show.
+    return e.code === "upstream" ? Response.json({ error: e.code, detail: e.message }, { status }) : fail(e.code, status);
   }
   console.error("unexpected error", e instanceof Error ? e.name : "unknown");
   return fail("internal", 500);

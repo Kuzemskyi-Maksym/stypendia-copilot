@@ -41,10 +41,12 @@ ${ruleCatalog(pack)}
 Return only JSON: {"steps": [{"rule_id": id, "params": {"result"?: string}, "action": string, "why": string, "feasibility": "high" | "medium" | "low"}]}
 
 Rules:
-- 3 to 5 steps, each a different row, most realistic first. One concrete sentence per action.
+- At least 3 and at most 5 steps, each a different row, most realistic first. One concrete sentence per action.
 - Never state or estimate points: they are calculated elsewhere.
 - Judge feasibility against the number of days left. Peer-reviewed publications and patents rarely fit into a few weeks.
 - Do not name specific events, contests or journals: you cannot verify that they exist or are open.
+- Refer to the university only as "${lang === "uk" ? "Університет" : "the University"}". Do not name other organisations.
+- Do not claim how long an organisation, registry or journal takes, or what it will accept: you cannot know. Tell the student to check.
 - Never suggest forging, buying, backdating or exaggerating documents or achievements. If something was really done but has no document, suggest asking the organiser for one.
 - Write action and why in ${lang === "uk" ? "Ukrainian" : "English"}.`;
 }
@@ -71,8 +73,9 @@ export async function advise(req: AdviseInput, call: LlmCall): Promise<AdviceSte
     not_counted: result.notCounted.map((i) => ({ rule_id: i.ruleId, reason: i.code })),
   };
 
+  const deadline = Date.now() + 55_000;
   for (let attempt = 0; attempt < 2; attempt++) {
-    const raw = await call({ system: adviceSystemPrompt(req.pack, req.lang), user: JSON.stringify(summary) });
+    const raw = await call({ deadline, system: adviceSystemPrompt(req.pack, req.lang), user: JSON.stringify(summary) });
     const parsed = adviceSchema.safeParse(parseJson(raw));
     if (!parsed.success) continue;
     const seen = new Set<string>();
@@ -86,7 +89,13 @@ export async function advise(req: AdviseInput, call: LlmCall): Promise<AdviceSte
       seen.add(check.rule.id);
       steps.push({ ruleId: check.rule.id, result: check.result, gain, action: s.action, why: s.why, feasibility: s.feasibility });
     }
-    if (steps.length) return steps.slice(0, 5);
+    if (!steps.length) continue;
+    // Rejected steps can leave fewer than three: fill up from the table.
+    for (const g of gaps(req.pack, req.input, req.mode)) {
+      if (steps.length >= 3) break;
+      if (!seen.has(g.ruleId)) steps.push(g);
+    }
+    return steps.slice(0, 5);
   }
   throw new LlmError("invalid_output");
 }
