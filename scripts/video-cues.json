@@ -1,0 +1,37 @@
+[
+  [[0, "Hi, I'm Maksym, and I'm competing in the College/University division.", "Hi, I'm Maksym, and I'm competing in the College University division."]],
+  [
+    [0, "At my university in Kyiv, extra scholarship points are hidden in this order."],
+    [6, "Level against place, in your field or not, ceilings on top."],
+    [12, "Students miscount, lose points, or never apply. I counted mine by hand, and it was painful."]
+  ],
+  [
+    [0, "This is Stypendia Copilot. Here is a made-up student with twelve achievements."],
+    [7, "Seventy points out of a hundred, split by category, and an estimated rating by the official formula."],
+    [16, "Now she adds a certificate from a city hackathon."],
+    [22, "The AI reads it and suggests a row of the table. (Waiting time is cut.)", "The AI reads it and suggests a row of the table."],
+    [29, "It shows the exact quotes it relied on, and how confident it is."],
+    [38, "She checks the suggestion and confirms it."],
+    [44, "The score goes from seventy to ninety. The points come from code, not from the AI."]
+  ],
+  [
+    [0, "Just as important is what does not count, and why."],
+    [5, "This hackathon has no document."],
+    [8.5, "This paper is outside the semester."],
+    [12, "University-level participation gives nothing, because the order has a dash there."]
+  ],
+  [
+    [0, "One click fills in the application form."],
+    [8, "The Word file follows the university's own structure, in Ukrainian, and can be edited."],
+    [20, "The checklist shows which documents are still missing."]
+  ],
+  [
+    [0, "The order is a machine-readable rule pack. The AI only suggests a row."],
+    [7, "Code calculates every point, so the model cannot make them up."],
+    [13, "And if there is no AI at all, scoring still works."]
+  ],
+  [
+    [0, "Any university can add its own rule pack without touching the code."],
+    [6, "The next one could be yours. Thank you."]
+  ]
+]

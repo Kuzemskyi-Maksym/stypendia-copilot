@@ -5,6 +5,7 @@
 | Tool | Used for |
 |---|---|
 | Claude Code (Claude Opus 5.6, Anthropic) | Writing the code, tests, interface, documentation, demo data and test certificates from my written specification. Transcribing the points table from the page images of the order. Running tests and a browser walkthrough. Deploying to Vercel. Recording and subtitling the demo video with a Playwright script. |
+| Kokoro-82M (open text-to-speech model, run locally) | The voice in the demo video. It is a stock synthetic voice, not a recording or a clone of mine. |
 
 I wrote the specification: the problem, the features, the rule that only code calculates points, the technology stack and the acceptance criteria. Claude Code did most of the implementation.
 

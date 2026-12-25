@@ -56,7 +56,7 @@ Paste the content of [ai-disclosure.md](ai-disclosure.md), after ticking what yo
 
 ## Video script (2:45)
 
-Recorded: [video/stypendia-copilot-demo.mp4](video/stypendia-copilot-demo.mp4), silent, with burned-in English subtitles. The same subtitles as a file: [.srt](video/stypendia-copilot-demo.srt). The text below can be read over it as a voice track. To record again: `node scripts/record-video.mjs`.
+Recorded: [video/stypendia-copilot-demo.mp4](video/stypendia-copilot-demo.mp4), with an English voice-over and burned-in subtitles. The voice is synthetic (Kokoro). The same subtitles as a file: [.srt](video/stypendia-copilot-demo.srt). The lines, shortened to fit the picture, are in `scripts/video-cues.json`. To rebuild: `python scripts/make-voice.py`, then `node scripts/record-video.mjs` with `VOICE=<wav>`.
 
 | Time | On screen | Voice |
 |---|---|---|

@@ -4,7 +4,7 @@ Hi, I'm Maksym, and I'm competing in the College/University division.
 
 2
 00:00:05,000 --> 00:00:10,900
-At my university in Kyiv, the rules for extra scholarship points are in this PDF order.
+At my university in Kyiv, extra scholarship points are hidden in this order.
 
 3
 00:00:11,000 --> 00:00:16,900
@@ -12,15 +12,15 @@ Level against place, in your field or not, ceilings on top.
 
 4
 00:00:17,000 --> 00:00:24,900
-Students miscount, lose points, or never apply. I had to count my own points by hand.
+Students miscount, lose points, or never apply. I counted mine by hand, and it was painful.
 
 5
 00:00:25,000 --> 00:00:31,900
-This is Stypendia Copilot. Let's load a made-up student with twelve achievements.
+This is Stypendia Copilot. Here is a made-up student with twelve achievements.
 
 6
 00:00:32,000 --> 00:00:40,900
-70 points out of 100, split by category, and an estimated rating by the official formula.
+Seventy points out of a hundred, split by category, and an estimated rating by the official formula.
 
 7
 00:00:41,000 --> 00:00:46,900
@@ -32,7 +32,7 @@ The AI reads it and suggests a row of the table. (Waiting time is cut.)
 
 9
 00:00:54,000 --> 00:01:02,900
-It shows the exact quotes it relied on and how confident it is.
+It shows the exact quotes it relied on, and how confident it is.
 
 10
 00:01:03,000 --> 00:01:08,900
@@ -40,48 +40,52 @@ She checks the suggestion and confirms it.
 
 11
 00:01:09,000 --> 00:01:19,900
-The score goes from 70 to 90. The points come from code, not from the AI.
+The score goes from seventy to ninety. The points come from code, not from the AI.
 
 12
 00:01:20,000 --> 00:01:24,900
 Just as important is what does not count, and why.
 
 13
-00:01:25,000 --> 00:01:31,900
-This hackathon has no document. This paper is outside the semester.
+00:01:25,000 --> 00:01:28,400
+This hackathon has no document.
 
 14
-00:01:32,000 --> 00:01:39,900
-University-level participation gives nothing: the order has a dash there.
+00:01:28,500 --> 00:01:31,900
+This paper is outside the semester.
 
 15
+00:01:32,000 --> 00:01:39,900
+University-level participation gives nothing, because the order has a dash there.
+
+16
 00:01:40,000 --> 00:01:47,900
 One click fills in the application form.
 
-16
-00:01:48,000 --> 00:01:59,900
-The generated Word file follows the university's own structure, in Ukrainian.
-
 17
+00:01:48,000 --> 00:01:59,900
+The Word file follows the university's own structure, in Ukrainian, and can be edited.
+
+18
 00:02:00,000 --> 00:02:09,900
 The checklist shows which documents are still missing.
 
-18
+19
 00:02:10,000 --> 00:02:16,900
 The order is a machine-readable rule pack. The AI only suggests a row.
 
-19
+20
 00:02:17,000 --> 00:02:22,900
 Code calculates every point, so the model cannot make them up.
 
-20
-00:02:23,000 --> 00:02:29,900
-And with no AI at all, scoring and the form still work.
-
 21
+00:02:23,000 --> 00:02:29,900
+And if there is no AI at all, scoring still works.
+
+22
 00:02:30,000 --> 00:02:35,900
 Any university can add its own rule pack without touching the code.
 
-22
+23
 00:02:36,000 --> 00:02:44,900
 The next one could be yours. Thank you.

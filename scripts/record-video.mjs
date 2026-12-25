@@ -1,4 +1,4 @@
-// Records the demo video: real screen capture of the live app through Playwright, with burned-in English subtitles.
+// Records the demo video: real screen capture of the live app through Playwright, with burned-in English subtitles and an optional voice track.
 // Usage: node scripts/record-video.mjs [https://stypendia-copilot.vercel.app]     Needs Chrome and ffmpeg.
 // ORDER_PAGES="p3.png;p4.png;p5.png" lists the order pages as images (docs/source/Nakaz_dod_baly_2026.pdf, pages 3-5).
 // Scenes are recorded in parallel and joined. The wait for the AI answer is cut, and the subtitles say so.
@@ -28,18 +28,12 @@ const image = (path) => `data:image/png;base64,${readFileSync(path).toString("ba
 const scenes = [
   {
     length: 5,
-    cues: [[0, "Hi, I'm Maksym, and I'm competing in the College/University division."]],
     async run({ page }) {
       await page.setContent(slide("<h1>Maksym Kuzemskyi — College/University division</h1><p>Stypendia Copilot · Cosmo Hacks 2026</p>"));
     },
   },
   {
     length: 20,
-    cues: [
-      [0, "At my university in Kyiv, the rules for extra scholarship points are in this PDF order."],
-      [6, "Level against place, in your field or not, ceilings on top."],
-      [12, "Students miscount, lose points, or never apply. I had to count my own points by hand."],
-    ],
     async run({ page, until }) {
       const pages = process.env.ORDER_PAGES.split(";").map((p) => `<img src="${image(p)}" style="display:block;width:1180px;margin:24px auto;box-shadow:0 2px 12px #0003">`);
       await page.setContent(`<body style="margin:0;background:#c9cfda">${pages.join("")}`);
@@ -55,15 +49,6 @@ const scenes = [
   },
   {
     length: 55,
-    cues: [
-      [0, "This is Stypendia Copilot. Let's load a made-up student with twelve achievements."],
-      [7, "70 points out of 100, split by category, and an estimated rating by the official formula."],
-      [16, "Now she adds a certificate from a city hackathon."],
-      [22, "The AI reads it and suggests a row of the table. (Waiting time is cut.)"],
-      [29, "It shows the exact quotes it relied on and how confident it is."],
-      [38, "She checks the suggestion and confirms it."],
-      [44, "The score goes from 70 to 90. The points come from code, not from the AI."],
-    ],
     async run({ page, until, click, scroll, cut, prepare, snap }) {
       await prepare("/");
       await until(3.5);
@@ -103,11 +88,6 @@ const scenes = [
   },
   {
     length: 20,
-    cues: [
-      [0, "Just as important is what does not count, and why."],
-      [5, "This hackathon has no document. This paper is outside the semester."],
-      [12, "University-level participation gives nothing: the order has a dash there."],
-    ],
     async run({ page, until, scroll, prepare, mark }) {
       await prepare("/results", true);
       const box = page.getByRole("region", { name: "Not counted, and why" });
@@ -123,11 +103,6 @@ const scenes = [
   },
   {
     length: 30,
-    cues: [
-      [0, "One click fills in the application form."],
-      [8, "The generated Word file follows the university's own structure, in Ukrainian."],
-      [20, "The checklist shows which documents are still missing."],
-    ],
     async run({ page, until, click, scroll, prepare }) {
       await prepare("/application", true);
       await until(3);
@@ -155,11 +130,6 @@ const scenes = [
   },
   {
     length: 20,
-    cues: [
-      [0, "The order is a machine-readable rule pack. The AI only suggests a row."],
-      [7, "Code calculates every point, so the model cannot make them up."],
-      [13, "And with no AI at all, scoring and the form still work."],
-    ],
     async run({ page }) {
       await page.setContent(slide(`<h2>How it works</h2><div class="row">
         <div class="box"><b>AI reads</b>Gemini suggests a table row, with quotes. It never sees point values.</div><div class="arrow">→</div>
@@ -170,10 +140,6 @@ const scenes = [
   },
   {
     length: 15,
-    cues: [
-      [0, "Any university can add its own rule pack without touching the code."],
-      [6, "The next one could be yours. Thank you."],
-    ],
     async run({ page, until, prepare }) {
       const pack = JSON.parse(readFileSync("rules/kpi-2026.json", "utf8"));
       const { id, label, scoring, source } = pack.rules.find((r) => r.id === "contest_city");
@@ -290,8 +256,10 @@ const stamp = (s, sep, digits) => {
   const p = (n, w = 2) => String(n).padStart(w, "0");
   return `${p(Math.floor(s / 3600))}:${p(Math.floor(s / 60) % 60)}:${p(Math.floor(s % 60))}${sep}${p(Math.round((s % 1) * 10 ** digits), digits)}`;
 };
+const lines = JSON.parse(readFileSync("scripts/video-cues.json", "utf8"));
 let offset = 0;
-const cues = scenes.flatMap((scene) => {
+const cues = scenes.flatMap((scene, index) => {
+  scene.cues = lines[index];
   const result = scene.cues.map(([from, text], i) => ({ from: offset + from, to: offset + (scene.cues[i + 1]?.[0] ?? scene.length) - 0.1, text }));
   offset += scene.length;
   return result;
@@ -312,5 +280,11 @@ Format: Layer, Start, End, Style, Text
 ${cues.map((c) => `Dialogue: 0,${stamp(c.from, ".", 2).slice(1)},${stamp(c.to, ".", 2).slice(1)},Default,${c.text}`).join("\n")}
 `);
 writeFileSync(join(work, "all.txt"), scenes.map((_, i) => `file s${i}.mp4`).join("\n"));
-await ffmpeg("-f", "concat", "-i", "all.txt", "-vf", "ass=subs.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19", "-movflags", "+faststart", join(outDir, "stypendia-copilot-demo.mp4"));
+// VOICE=<wav from scripts/make-voice.py> adds the voice track.
+const voice = process.env.VOICE ? resolve(process.env.VOICE) : null;
+await ffmpeg(
+  "-f", "concat", "-i", "all.txt", ...(voice ? ["-i", voice] : []), "-vf", "ass=subs.ass", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+  ...(voice ? ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "160k"] : []),
+  "-t", String(offset), "-movflags", "+faststart", join(outDir, "stypendia-copilot-demo.mp4"),
+);
 console.log(`done: ${offset}s, work files in ${work}`);

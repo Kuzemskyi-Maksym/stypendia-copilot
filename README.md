@@ -3,7 +3,7 @@
 Know your scholarship points before the committee does. Built for students of Igor Sikorsky KPI, Ukraine.
 
 **Live demo:** https://stypendia-copilot.vercel.app (press "Load demo student" / «Показати на прикладі»)
-**Demo video:** [docs/video/stypendia-copilot-demo.mp4](docs/video/stypendia-copilot-demo.mp4) (2:45, English subtitles)
+**Demo video:** [docs/video/stypendia-copilot-demo.mp4](docs/video/stypendia-copilot-demo.mp4) (2:45, English voice-over and subtitles; the voice is synthetic)
 
 ![Result page for the demo student: 70 of 100 points, a breakdown by category and reasons for what is not counted](docs/screenshots/results.png)
 
